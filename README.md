@@ -1,21 +1,22 @@
-# Control your screen completely without clicking the mouse
+<h1 align="center">🎙️ Control your screen completely without clicking the mouse</h1>
 
+<p align="center"><b>Shop by talking. No clicking needed.</b></p>
 
-Shop by talking. No clicking needed.
+<p align="center"><img src="assets/readme/hero.png" width="900" alt="The demo storefront with a product list, a shopping cart and a voice button"></p>
+
+<p align="center"><a href="https://github.com/03shraddha/voice-shop-demo"><img alt="GitHub stars" src="https://img.shields.io/github/stars/03shraddha/voice-shop-demo?logo=github&label=stars"></a> <a href="https://platform.openai.com"><img alt="works with OpenAI" src="https://img.shields.io/badge/works_with-OpenAI-1e1b4b"></a></p>
+
+## Features
 
 This is a fake Amazon storefront where you control everything with your voice. Add items to cart, apply promo codes, fill out shipping fields, navigate pages - all hands-free using OpenAI's Realtime API over WebRTC.
 
----
+<p align="center">🗣️<br><b>Say it, it happens</b><br>The AI does not just talk back, it <b>acts on the UI</b>.</p>
 
-## Why it's cool
+<p align="center">👻<br><b>Watch it work</b><br>A ghost cursor animates to each element as the AI fills it in.</p>
 
-Real-time voice + tool calls = the AI does not just talk back, it **acts on the UI**. A ghost cursor animates to each element as the AI fills it in. It feels like someone else is using your browser for you.
+<p align="center">🧑‍💻<br><b>Hands-free shopping</b><br>It feels like someone else is using your browser for you.</p>
 
-```
-You speak --> OpenAI Realtime (WebRTC) --> tool call --> React state update --> UI changes
-```
-
----
+<p align="center">🔑<br><b>Key stays hidden</b><br>A small local server keeps the API key off the browser.</p>
 
 ## Tech stack
 
@@ -29,45 +30,32 @@ You speak --> OpenAI Realtime (WebRTC) --> tool call --> React state update --> 
 | Routing | React Router v6 |
 | State | React Context (cart + shipping) |
 
----
-
-## Try it yourself
-
-You need an OpenAI API key with Realtime API access.
-
-**1. Clone and install**
-```bash
-git clone https://github.com/03shraddha/voice-shop-demo.git
-cd voice-shop-demo
-npm install
+```
+You speak --> OpenAI Realtime (WebRTC) --> tool call --> React state update --> UI changes
 ```
 
-**2. Add your key**
-```bash
-# create .env.local (never committed)
-echo "OPENAI_API_KEY=sk-..." > .env.local
-```
+## Fit
 
-**3. Start both servers**
-```bash
-# terminal 1 - session proxy (keeps key off browser)
-node session-server.mjs
+- Use it when: you want to see a voice assistant operate a web page while you talk.
+- Use it when: you want a working example of voice commands that change the state of a React app.
+- Look elsewhere when: you want a real store, the storefront is fake and takes no payment.
+- Look elsewhere when: you have no OpenAI API key with Realtime API access.
 
-# terminal 2 - frontend
-npm run dev
-```
+Clone the repository, add your key and start the two servers, the steps are in [CONTRIBUTING](.github/CONTRIBUTING.md). Phrases to try are in [Voice commands](docs/voice-commands.md).
 
-Open `http://localhost:5173` and click the mic button.
+## How it compares
 
----
+| | [03shraddha/voice-shop-demo](https://github.com/03shraddha/voice-shop-demo) | [cameronking4/openai-realtime-api-nextjs](https://github.com/cameronking4/openai-realtime-api-nextjs) | [mahmoud-emad-dev/voice-commerce-agent](https://github.com/mahmoud-emad-dev/voice-commerce-agent) |
+|---|---|---|---|
+| Voice model | OpenAI Realtime | OpenAI Realtime | Gemini Live |
+| Shopping cart | ✅ | ❌ | ✅ |
+| Server | Node | Next.js | FastAPI |
 
-## Voice commands to try
+## Security and limits
 
-```
-"Add two blue hoodies in size medium"
-"Apply promo code SAVE20"
-"Go to checkout"
-"Fill in my shipping details"
-```
+You need one credential: your OpenAI API key with Realtime API access, kept in a local file that git ignores and sent to OpenAI in a request header only. The session server reads it, and the browser never does.
 
-Valid promo code: `SAVE20` (20% off)
+- ❌ sends your API key to the browser
+- ❌ places a real order or takes a payment, the order button only shows a confirmation page
+- ❌ updates itself
+- ❌ sends telemetry
